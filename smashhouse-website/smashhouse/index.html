@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | SmashHouse — Flame-Smashed Craft Burgers</title>
+  <meta name="description" content="SmashHouse serves bold, juicy, flame-smashed gourmet burgers made with 100% prime beef, melted cheddar, and house-made sauces." />
+  
+  <!-- Google Fonts: Bebas Neue & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="home">
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" role="status" aria-label="Loading SmashHouse">
+    <div class="preloader-burger">
+      <div class="p-bun-top"></div>
+      <div class="p-lettuce"></div>
+      <div class="p-cheese"></div>
+      <div class="p-patty"></div>
+      <div class="p-bun-bottom"></div>
+    </div>
+    <p class="preloader-text">FIRING UP THE GRILL...</p>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Navbar -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="SmashHouse Home">
+        <span class="logo-icon"><i class="fa-solid fa-burger"></i></span>
+        <span class="logo-text">SMASH<span>HOUSE</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="menu.html" class="nav-link ">Menu</a>
+        <a href="index.html#story" class="nav-link">Our Craft</a>
+        <a href="index.html#locations" class="nav-link">Locations</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Wishlist Button -->
+        <a href="wishlist.html" class="nav-icon-btn " aria-label="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge" id="wishlist-badge">0</span>
+        </a>
+
+        <!-- Cart Drawer Trigger -->
+        <button type="button" class="nav-icon-btn " id="cart-trigger-btn" aria-label="Open Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cart-badge">0</span>
+        </button>
+
+        <!-- Auth Container (Populated dynamically by auth.js) -->
+        <div id="nav-auth-area">
+          <a href="login.html" class="btn btn-sm btn-outline">Login</a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION WITH PINNED EXPLODED-VIEW BURGER -->
+    <section id="hero-section" class="hero-section">
+      <!-- Floating Parallax Garnishes -->
+      <div class="parallax-particles" aria-hidden="true">
+        <span class="particle seed s1" data-speed="1.4"></span>
+        <span class="particle seed s2" data-speed="0.8"></span>
+        <span class="particle seed s3" data-speed="1.8"></span>
+        <span class="particle seed s4" data-speed="1.1"></span>
+        <span class="particle leaf l1" data-speed="2.1"><i class="fa-solid fa-leaf"></i></span>
+        <span class="particle leaf l2" data-speed="1.5"><i class="fa-solid fa-leaf"></i></span>
+        <div class="steam-glow"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Left Copy -->
+        <div class="hero-copy" id="hero-copy">
+          <span class="eyebrow-tag"><i class="fa-solid fa-fire"></i> SEARED AT 450°F ON CAST IRON</span>
+          <h1 class="hero-title">
+            CRISPY EDGES.<br>
+            <span>MOLTEN SOUL.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Double-smashed dry-aged chuck, aged sharp cheddar, crisp iceberg, and our smoky SmashSauce™ on toasted potato brioche.
+          </p>
+          <div class="hero-cta-group">
+            <a href="menu.html" class="btn btn-primary btn-lg">Order Now <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#featured-menu" class="btn btn-outline btn-lg">Explore Menu</a>
+          </div>
+          <div class="hero-scroll-hint">
+            <span class="mouse-icon"><span></span></span>
+            <span>Scroll to dissect the Smash</span>
+          </div>
+        </div>
+
+        <!-- Center/Right Interactive Exploding Burger Stage -->
+        <div class="burger-stage-wrapper" id="burger-stage-wrapper">
+          <div class="burger-glow-ring"></div>
+          <div class="burger-stack" id="burger-stack">
+            <!-- Layer 1: Top Bun -->
+            <div class="burger-layer layer-top-bun" data-layer="top-bun">
+              <img src="top-bun.png"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80" alt="Toasted Sesame Brioche Crown" />
+              <div class="layer-callout callout-right">
+                <span class="callout-dot"></span>
+                <div class="callout-box">
+                  <strong>Buttered Brioche Crown</strong>
+                  <small>Toasted golden with toasted white sesame</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Layer 2: Lettuce -->
+            <div class="burger-layer layer-lettuce" data-layer="lettuce">
+              <img src="latus.png" data-fallback="https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?auto=format&fit=crop&w=600&q=80" alt="Crisp Shredded Iceberg Lettuce" />
+              <div class="layer-callout callout-left">
+                <div class="callout-box">
+                  <strong>Hydroponic Crunch Lettuce</strong>
+                  <small>Chilled crisp leaves &amp; SmashSauce™ drizzle</small>
+                </div>
+                <span class="callout-dot"></span>
+              </div>
+            </div>
+
+            <!-- Layer 3: Tomato -->
+            <div class="burger-layer layer-tomato" data-layer="tomato">
+              <img src="tomato.png" data-fallback="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80" alt="Thick Heirloom Beefsteak Tomato" />
+              <div class="layer-callout callout-right">
+                <span class="callout-dot"></span>
+                <div class="callout-box">
+                  <strong>Vine-Ripened Heirloom Tomato</strong>
+                  <small>Thick-cut with flaky sea salt</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Layer 4: Melted Cheese -->
+            <div class="burger-layer layer-cheese" data-layer="cheese">
+              <img src="chees.png" data-fallback="https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?auto=format&fit=crop&w=600&q=80" alt="Double Melted Aged Cheddar" />
+              <div class="layer-callout callout-left">
+                <div class="callout-box">
+                  <strong>Double Aged Cheddar</strong>
+                  <small>Steam-melted directly onto the crust</small>
+                </div>
+                <span class="callout-dot"></span>
+              </div>
+            </div>
+
+            <!-- Layer 5: Smashed Beef Patty -->
+            <div class="burger-layer layer-patty" data-layer="patty">
+              <img src="patty.png" data-fallback="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="100% Prime Smashed Beef Patty" />
+              <div class="layer-callout callout-right">
+                <span class="callout-dot"></span>
+                <div class="callout-box">
+                  <strong>Dry-Aged Chuck Patty</strong>
+                  <small>Smashed thin for maximum Maillard crust</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Layer 6: Bottom Bun -->
+            <div class="burger-layer layer-bottom-bun" data-layer="bottom-bun">
+              <img src="bottom bun.png" data-fallback="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" alt="Caramelized Bottom Brioche Heel" />
+              <div class="layer-callout callout-left">
+                <div class="callout-box">
+                  <strong>Griddle-Seared Heel</strong>
+                  <small>Locks in every drop of savory juice</small>
+                </div>
+                <span class="callout-dot"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIMATED STATS COUNTER BAR -->
+    <section class="stats-section">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" data-target="485000" data-suffix="+">0</div>
+          <div class="stat-label">BURGERS SMASHED</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="98" data-suffix="%">0</div>
+          <div class="stat-label">HAPPY CUSTOMERS</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="12" data-suffix=" YRS">0</div>
+          <div class="stat-label">YEARS OF TASTE</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="450" data-suffix="°F">0</div>
+          <div class="stat-label">CAST-IRON SEAR</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR CRAFT / STORY SECTION -->
+    <section id="story" class="story-section section-padding">
+      <div class="container story-grid">
+        <div class="story-visual">
+          <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=900&q=80" alt="Chef smashing burgers on hot griddle" loading="lazy" />
+          <div class="story-badge">
+            <span>100%</span>
+            <small>PRIME CHUCK</small>
+          </div>
+        </div>
+        <div class="story-content">
+          <span class="section-tag">THE SMASH PHILOSOPHY</span>
+          <h2 class="section-title split-reveal">WHY WE SMASH HARDER THAN ANYONE ELSE</h2>
+          <p>
+            A thick pub burger steams in the middle. When we press fresh, never-frozen prime beef balls onto seasoned steel at 450°F, instant caramelization creates crispy, lacy edges while trapping juices inside.
+          </p>
+          <ul class="craft-list">
+            <li><i class="fa-solid fa-check-circle"></i> Custom blend of chuck, brisket, and short rib</li>
+            <li><i class="fa-solid fa-check-circle"></i> Potato-butter brioche baked fresh at 5 AM daily</li>
+            <li><i class="fa-solid fa-check-circle"></i> Secret smoky-tangy SmashSauce™ whipped in-house</li>
+          </ul>
+          <a href="menu.html" class="btn btn-primary">See Full Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED MENU SECTION -->
+    <section id="featured-menu" class="menu-section section-padding">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-tag">CRAVE-WORTHY LINEUP</span>
+          <h2 class="section-title split-reveal">SIGNATURE SMASH BURGERS</h2>
+          <p class="section-desc">Filter by craving or click any burger to customize size and extras.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar" role="tablist" aria-label="Burger Categories">
+          <button type="button" class="filter-btn active" data-filter="all">All Burgers</button>
+          <button type="button" class="filter-btn" data-filter="Beef">Beef</button>
+          <button type="button" class="filter-btn" data-filter="Chicken">Chicken</button>
+          <button type="button" class="filter-btn" data-filter="Veggie">Veggie</button>
+          <button type="button" class="filter-btn" data-filter="Combos">Combos</button>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div class="products-grid" id="home-products-grid">
+          <!-- Populated dynamically via main.js -->
+        </div>
+
+        <div class="center mt-4">
+          <a href="menu.html" class="btn btn-outline btn-lg">Explore Complete Menu &amp; Combos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL SCROLLING GALLERY -->
+    <section class="horizontal-gallery-section" id="horizontal-gallery">
+      <div class="gallery-header container">
+        <span class="section-tag">VISUAL FEAST</span>
+        <h2 class="section-title split-reveal">STRAIGHT OFF THE GRIDDLE</h2>
+      </div>
+      <div class="gallery-track-wrapper">
+        <div class="gallery-track" id="gallery-track">
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Double Smash Cheeseburger" loading="lazy" />
+            <div class="gallery-caption"><span>01</span> The Double OG Smash</div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80" alt="Bacon BBQ Burger" loading="lazy" />
+            <div class="gallery-caption"><span>02</span> Smokehouse Hickory BBQ</div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80" alt="Crispy Nashville Chicken Burger" loading="lazy" />
+            <div class="gallery-caption"><span>03</span> Nashville Hot Crunch</div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80" alt="Truffle Mushroom Swiss Burger" loading="lazy" />
+            <div class="gallery-caption"><span>04</span> Black Truffle Mushroom Swiss</div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=80" alt="Loaded Fries and Burger Combo" loading="lazy" />
+            <div class="gallery-caption"><span>05</span> Rosemary Fries &amp; Shake Combo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SLIDER -->
+    <section class="testimonials-section section-padding">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-tag">BURGER FANATICS</span>
+          <h2 class="section-title split-reveal">WHAT THE STREETS SAY</h2>
+        </div>
+
+        <div class="testimonial-slider" id="testimonial-slider">
+          <div class="testimonial-track" id="testimonial-track">
+            <article class="testimonial-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>"The crispy lace edges on the Double Beef Smash are unmatched. Hands down the best burger in town—and the SmashSauce is addictive."</p>
+              <div class="author">
+                <strong>Marcus Vance</strong>
+                <span>Food Critic, Metro Eats</span>
+              </div>
+            </article>
+            <article class="testimonial-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>"Ordered the Nashville Crispy Chicken and Rosemary Fries at midnight. Arrived piping hot, bun still buttery and crisp. 10/10!"</p>
+              <div class="author">
+                <strong>Elena Rostova</strong>
+                <span>Verified Regular</span>
+              </div>
+            </article>
+            <article class="testimonial-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>"Even the Truffle Veggie Smash tastes deeply savory and rich. My whole crew orders from SmashHouse every Friday."</p>
+              <div class="author">
+                <strong>Devon Brooks</strong>
+                <span>Local Foodie</span>
+              </div>
+            </article>
+          </div>
+          <div class="slider-controls">
+            <button type="button" class="slider-btn" id="prev-testimonial" aria-label="Previous testimonial"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="slider-dots" id="testimonial-dots"></div>
+            <button type="button" class="slider-btn" id="next-testimonial" aria-label="Next testimonial"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATIONS & CONTACT SECTION -->
+    <section id="locations" class="locations-section section-padding">
+      <div class="container locations-grid">
+        <div class="location-info">
+          <span class="section-tag">FIND THE FLAME</span>
+          <h2 class="section-title split-reveal">VISIT SMASHHOUSE</h2>
+          <div class="location-cards">
+            <div class="loc-card">
+              <h4><i class="fa-solid fa-location-dot"></i> Downtown Flagship</h4>
+              <p>742 Grillhouse Ave, Culinary District</p>
+              <small>Open Daily: 11 AM – 2 AM • (555) 234-8890</small>
+            </div>
+            <div class="loc-card">
+              <h4><i class="fa-solid fa-location-dot"></i> Westside Kitchen</h4>
+              <p>1180 Sunset Blvd, West End</p>
+              <small>Open Daily: 11 AM – 12 AM • (555) 987-4412</small>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-card" id="contact-form">
+          <h3>DROP US A MESSAGE</h3>
+          <p>Catering, private events, or burger love notes.</p>
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required aria-label="Your Name" />
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your Email" required aria-label="Your Email" />
+          </div>
+          <div class="form-group">
+            <textarea rows="3" placeholder="How can we help?" required aria-label="Message"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-in Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart Drawer">
+    <div class="drawer-header">
+      <h3>YOUR ORDER <span id="drawer-count">(0)</span></h3>
+      <button type="button" class="close-btn" id="close-cart-drawer" aria-label="Close Cart">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawer-items">
+      <!-- Populated via cart.js -->
+    </div>
+    <div class="drawer-footer">
+      <div class="drawer-subtotal">
+        <span>Subtotal</span>
+        <strong id="drawer-subtotal">$0.00</strong>
+      </div>
+      <p class="drawer-note">Taxes & delivery calculated at checkout</p>
+      <div class="drawer-actions">
+        <a href="cart.html" class="btn btn-outline btn-block">View Full Cart</a>
+        <a href="cart.html?checkout=true" class="btn btn-primary btn-block" id="drawer-checkout-btn">Checkout Now</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Quick View Product Modal -->
+  <div class="modal-backdrop" id="quickview-backdrop"></div>
+  <div class="modal" id="quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <button type="button" class="close-btn modal-close" id="close-qv-modal" aria-label="Close Quick View">&times;</button>
+    <div class="qv-content" id="qv-content">
+      <!-- Populated dynamically via main.js -->
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-logo">
+          <span class="logo-icon"><i class="fa-solid fa-burger"></i></span>
+          <span class="logo-text">SMASH<span>HOUSE</span></span>
+        </a>
+        <p>Hand-smashed daily on a 450°F cast-iron flat top. Crispy lace edges, molten American cheddar, brioche toasted in butter.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Full Menu</a></li>
+          <li><a href="wishlist.html">Saved Burgers</a></li>
+          <li><a href="cart.html">Your Cart</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>OPENING HOURS</h4>
+        <ul class="hours-list">
+          <li><span>Mon – Thu:</span> 11:00 AM – 11:00 PM</li>
+          <li><span>Fri – Sat:</span> 11:00 AM – 2:00 AM</li>
+          <li><span>Sunday:</span> 12:00 PM – 10:00 PM</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>VIP BURGER CLUB</h4>
+        <p>Get 10% off your first order with code <strong>BURGER10</strong> plus secret menu drops.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" placeholder="Enter your email" required aria-label="Email address" />
+          <button type="submit" class="btn btn-primary">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 SmashHouse Burgers. All rights reserved.</p>
+        <p>Crafted with fire, beef &amp; GSAP.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP 3 + ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/auth.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
