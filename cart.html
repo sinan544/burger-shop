@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart & Checkout | SmashHouse — Flame-Smashed Craft Burgers</title>
+  <meta name="description" content="SmashHouse serves bold, juicy, flame-smashed gourmet burgers made with 100% prime beef, melted cheddar, and house-made sauces." />
+  
+  <!-- Google Fonts: Bebas Neue & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="cart">
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" role="status" aria-label="Loading SmashHouse">
+    <div class="preloader-burger">
+      <div class="p-bun-top"></div>
+      <div class="p-lettuce"></div>
+      <div class="p-cheese"></div>
+      <div class="p-patty"></div>
+      <div class="p-bun-bottom"></div>
+    </div>
+    <p class="preloader-text">FIRING UP THE GRILL...</p>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Navbar -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="SmashHouse Home">
+        <span class="logo-icon"><i class="fa-solid fa-burger"></i></span>
+        <span class="logo-text">SMASH<span>HOUSE</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link ">Home</a>
+        <a href="menu.html" class="nav-link ">Menu</a>
+        <a href="index.html#story" class="nav-link">Our Craft</a>
+        <a href="index.html#locations" class="nav-link">Locations</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Wishlist Button -->
+        <a href="wishlist.html" class="nav-icon-btn " aria-label="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge" id="wishlist-badge">0</span>
+        </a>
+
+        <!-- Cart Drawer Trigger -->
+        <button type="button" class="nav-icon-btn active" id="cart-trigger-btn" aria-label="Open Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cart-badge">0</span>
+        </button>
+
+        <!-- Auth Container (Populated dynamically by auth.js) -->
+        <div id="nav-auth-area">
+          <a href="login.html" class="btn btn-sm btn-outline">Login</a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">ALMOST YOURS</span>
+        <h1 class="page-title">YOUR ORDER CART</h1>
+        <p>Review your burgers, apply promo code <strong>BURGER10</strong>, and checkout.</p>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container cart-page-grid" id="cart-page-wrapper">
+        <!-- Cart Items List -->
+        <div class="cart-items-panel">
+          <div class="panel-header">
+            <h3>CART ITEMS (<span id="cart-page-count">0</span>)</h3>
+            <button type="button" class="text-btn danger" id="clear-cart-btn">Clear Cart</button>
+          </div>
+          <div id="cart-page-items">
+            <!-- Populated via cart.js -->
+          </div>
+        </div>
+
+        <!-- Order Summary & Checkout Panel -->
+        <div class="cart-summary-panel">
+          <h3>ORDER SUMMARY</h3>
+
+          <!-- Coupon Input -->
+          <form class="coupon-form" id="coupon-form">
+            <input type="text" id="coupon-input" placeholder="Promo code (try BURGER10)" aria-label="Promo code" />
+            <button type="submit" class="btn btn-outline">Apply</button>
+          </form>
+          <p class="coupon-status" id="coupon-status"></p>
+
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Fee</span>
+              <span id="summary-delivery">$3.99</span>
+            </div>
+            <div class="summary-row discount-row" id="summary-discount-row" style="display:none;">
+              <span>Discount (<span id="applied-code-label"></span>)</span>
+              <span id="summary-discount">-$0.00</span>
+            </div>
+            <div class="summary-total">
+              <span>Total</span>
+              <strong id="summary-total">$0.00</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block btn-lg" id="proceed-checkout-btn">
+            Proceed to Checkout <i class="fa-solid fa-lock"></i>
+          </button>
+
+          <!-- Embedded Checkout Form (Revealed when Proceed is clicked & user is authenticated) -->
+          <form class="checkout-form" id="checkout-form" style="display:none;" novalidate>
+            <hr class="divider" />
+            <h4>DELIVERY DETAILS</h4>
+            <div class="form-group">
+              <label for="chk-name">Full Name</label>
+              <input type="text" id="chk-name" required />
+            </div>
+            <div class="form-group">
+              <label for="chk-phone">Phone Number</label>
+              <input type="tel" id="chk-phone" placeholder="+1 (555) 000-0000" required />
+            </div>
+            <div class="form-group">
+              <label for="chk-address">Delivery Address</label>
+              <textarea id="chk-address" rows="2" placeholder="Street, Apt/Suite, City" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Payment Method</label>
+              <div class="payment-options">
+                <label class="radio-card">
+                  <input type="radio" name="payment" value="Cash on Delivery" checked />
+                  <span><i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="payment" value="Credit / Debit Card" />
+                  <span><i class="fa-solid fa-credit-card"></i> Card</span>
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Place Order Now</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Animated Order Success Screen -->
+      <div class="container order-success-card" id="order-success-card" style="display:none;">
+        <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h2>ORDER FIRED UP!</h2>
+        <p id="order-success-msg">Your burgers just hit the 450°F flat-top grill.</p>
+        <div class="order-receipt" id="order-receipt"></div>
+        <a href="menu.html" class="btn btn-primary">Order More Burgers</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-in Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart Drawer">
+    <div class="drawer-header">
+      <h3>YOUR ORDER <span id="drawer-count">(0)</span></h3>
+      <button type="button" class="close-btn" id="close-cart-drawer" aria-label="Close Cart">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawer-items">
+      <!-- Populated via cart.js -->
+    </div>
+    <div class="drawer-footer">
+      <div class="drawer-subtotal">
+        <span>Subtotal</span>
+        <strong id="drawer-subtotal">$0.00</strong>
+      </div>
+      <p class="drawer-note">Taxes & delivery calculated at checkout</p>
+      <div class="drawer-actions">
+        <a href="cart.html" class="btn btn-outline btn-block">View Full Cart</a>
+        <a href="cart.html?checkout=true" class="btn btn-primary btn-block" id="drawer-checkout-btn">Checkout Now</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Quick View Product Modal -->
+  <div class="modal-backdrop" id="quickview-backdrop"></div>
+  <div class="modal" id="quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <button type="button" class="close-btn modal-close" id="close-qv-modal" aria-label="Close Quick View">&times;</button>
+    <div class="qv-content" id="qv-content">
+      <!-- Populated dynamically via main.js -->
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-logo">
+          <span class="logo-icon"><i class="fa-solid fa-burger"></i></span>
+          <span class="logo-text">SMASH<span>HOUSE</span></span>
+        </a>
+        <p>Hand-smashed daily on a 450°F cast-iron flat top. Crispy lace edges, molten American cheddar, brioche toasted in butter.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Full Menu</a></li>
+          <li><a href="wishlist.html">Saved Burgers</a></li>
+          <li><a href="cart.html">Your Cart</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>OPENING HOURS</h4>
+        <ul class="hours-list">
+          <li><span>Mon – Thu:</span> 11:00 AM – 11:00 PM</li>
+          <li><span>Fri – Sat:</span> 11:00 AM – 2:00 AM</li>
+          <li><span>Sunday:</span> 12:00 PM – 10:00 PM</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>VIP BURGER CLUB</h4>
+        <p>Get 10% off your first order with code <strong>BURGER10</strong> plus secret menu drops.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" placeholder="Enter your email" required aria-label="Email address" />
+          <button type="submit" class="btn btn-primary">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 SmashHouse Burgers. All rights reserved.</p>
+        <p>Crafted with fire, beef &amp; GSAP.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP 3 + ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/auth.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
